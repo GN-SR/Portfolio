@@ -9,7 +9,7 @@ export default function Experience() {
     <div className="company">
       <h3><Image src={asset("/company/deloitte.png")} width={36} height={36} alt="" />Deloitte</h3>
       <ol>{employment.map(job => <li key={job.title}>
-        <h4>{job.title}</h4><p>{job.date} · {job.detail}</p>
+        <h4>{job.title}</h4><p>{job.date} <span aria-hidden="true">·</span> {job.detail}</p>
         <ul>{job.points.map(point => <li key={point}>{point}</li>)}</ul>
       </li>)}</ol>
     </div>

@@ -1,3 +1,4 @@
+import MobileNav from "./MobileNav";
 import Image from "next/image";
 import { asset } from "@/lib/asset";
 import { hero, navigation } from "@/content/portfolio";
@@ -17,6 +18,6 @@ export default function SiteHeader() {
       {hero.name}
     </a>
     <Links />
-    <details><summary>Menu <span aria-hidden="true" /></summary><Links mobile /></details>
+    <MobileNav><Links mobile /></MobileNav>
   </div></header>;
 }

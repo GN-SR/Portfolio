@@ -1,5 +1,5 @@
 export const hero = {
- name: "Guna Swaroop", greeting: "Hi, I'm Guna", title: "A Software Developer,",
+ name: "Guna Swaroop", greeting: "Hi, I'm Guna", title: "A Software Developer.",
  description: "I develop user interfaces and web applications.",
  role: "Associate Analyst (Salesforce Developer) at Deloitte",
 }
@@ -34,8 +34,7 @@ export const basal = [
 		title: "Full Stack Developer Intern",
 		company_name: "Basal Analytics",
 		icon: "/company/Basal.webp",
-		iconBg: "#FFFFFF",
-		date: "Sep 2024 -  Dec 2024",
+		date: "Sep 2024 – Dec 2024",
 		points: [
 			"Real-Time Development: Built a product classification and inventory management system using Flask and SQLite3.",
 			"Seamless Integration: Ensured smooth frontend-backend interaction for an intuitive user experience.",

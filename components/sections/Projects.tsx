@@ -1,11 +1,12 @@
 import {intro,projects,pharmacy} from "@/content/portfolio";
+import SpotlightGrid from "../ui/SpotlightGrid";
 import ProjectCard from "../ui/ProjectCard";
 import StockPreview from "../ui/StockPreview";
 
 export default function Projects() {
   return <section id="work">
     <p className="label">My work</p><h2>Projects.</h2><p>{intro}</p>
-    <div className="projects">
+    <SpotlightGrid>
       <article className="featured">
         <p className="status">{pharmacy.status}</p>
         <h3>{pharmacy.name}</h3><p>{pharmacy.description}</p>
@@ -14,6 +15,6 @@ export default function Projects() {
         <ul className="tags">{pharmacy.tags.map(tag => <li key={tag}>#{tag}</li>)}</ul>
       </article>
       {projects.map(project => <ProjectCard key={project.name} project={project} />)}
-    </div>
+    </SpotlightGrid>
   </section>;
 }
