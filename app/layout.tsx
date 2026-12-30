@@ -1,25 +1,7 @@
-import type { Metadata } from "next";
-import { Poppins as FontSans } from "next/font/google";
-import "@/app/styles/globals.css";
+import "./globals.css";
 
-const fontSans = FontSans({
-	subsets: ["latin"],
-	weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-	variable: "--font-sans",
-});
-export const metadata: Metadata = {
-	title: "Guna Swaroop",
-	description: "Portfolio for GNSR",
-};
+export const metadata = {title: "Guna Swaroop"};
 
-export default function RootLayout({
-	children,
-}: Readonly<{
-	children: React.ReactNode;
-}>) {
-	return (
-		<html lang="en">
-			<body className={fontSans.variable}>{children}</body>
-		</html>
-	);
+export default function Layout({children}: {children: React.ReactNode}) {
+  return <html lang="en"><body>{children}</body></html>;
 }
