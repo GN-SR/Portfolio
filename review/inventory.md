@@ -9,4 +9,3 @@ The immutable source snapshot is available with `git show 229c29c:<path>`.
 - app/components/Feedbacks.tsx supplies the social heading and subtitle for LinkedIn and GitHub.
 - app/components/Contact.tsx contains the form and existing integration settings. Keep these in history for the behaviour phase.
 - 101 public files include 59 model assets, 20 technology assets, eight project images, the company and social icons, the résumé PDF and eleven top-level graphics. The favicon is in app/. Preserve the original PDF. Git uses Notepad.WEBP while the old project path uses lowercase.
-
