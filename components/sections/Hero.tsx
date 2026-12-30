@@ -6,7 +6,7 @@ export default function Hero() {
     <p className="greeting">{hero.greeting}</p>
     <h1>{hero.title.slice(0,11)}<em>{hero.title.slice(11)}</em></h1>
     <p className="lead">{hero.description}</p>
-    <p className="current">{hero.role}</p>
+    <p className="current"><span>Current role</span>{hero.role}</p>
     <div className="actions"><a className="button" href="#work">View projects <span aria-hidden="true">↓</span></a><ResumeLink /></div>
   </section>;
 }
