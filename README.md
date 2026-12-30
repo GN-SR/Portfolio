@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000/Portfolio. Development simulates contact delivery. The exported site uses the EmailJS browser SDK. Do not submit a production form during preview.
+Open http://localhost:3000/Portfolio. Contact is temporarily email-link only. The EmailJS form is disconnected in development and production.
 
 ## Verify a release candidate
 
@@ -29,4 +29,4 @@ Preview at http://127.0.0.1:4173/Portfolio/. Change `PREVIEW_PORT` if needed. Fo
 
 ## Release review
 
-The Pages workflow runs on pushes to main or manual dispatch. Confirm Pages uses GitHub Actions before release. Verify the résumé, employer branding, contact configuration and device behavior with the owner. The EmailJS dashboard must fix the recipient to the public portfolio address, use `{{from_email}}` for Reply To and accept `from_name`, `from_email`, `to_name` and `message`. Restrict allowed origins to https://gn-sr.github.io where available. Client throttling and the honeypot are only basic spam deterrents. Keep private credentials out of browser code.
+The Pages workflow runs on pushes to main or manual dispatch. Confirm Pages uses GitHub Actions before release. Verify the résumé, employer branding, contact configuration and device behavior with the owner. Before re-enabling form submission, the EmailJS dashboard must fix the recipient to the public portfolio address, use `{{from_email}}` for Reply To and accept `from_name`, `from_email`, `to_name` and `message`. Restrict allowed origins to https://gn-sr.github.io where available. Client throttling and the honeypot are only basic spam deterrents. Keep private credentials out of browser code.

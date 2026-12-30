@@ -20,6 +20,8 @@ for (const width of widths) {
       page.on("response", r=>{if(r.status()>=400) problems.push(r.url())});
       page.on("requestfailed", r=>problems.push(r.url()));
       await page.goto("./");
+      await expect(page.locator("form")).toHaveCount(0);
+      await expect(page.locator("#contact a")).toHaveAttribute("href","mailto:gnsr1607@gmail.com");
       await page.evaluate(async()=>{
         for(const image of document.images) image.loading="eager";
         await document.fonts.ready;
@@ -54,7 +56,7 @@ for (const width of widths) {
           await expect(page.locator(selector+":visible")).toHaveCount(count);
         if(width<768) await page.locator("summary").click();
         await expect(page.locator("nav:visible a[href='#work']")).toBeVisible();
-        await expect(page.locator("form button")).toBeDisabled();
+        await expect(page.locator("form")).toHaveCount(0);
         await expect(page.locator("a[href^=mailto]")).toBeVisible();
         await expect(page.locator(".hero .resume")).toHaveAttribute("download","GunaSwaroop.pdf");
       });
@@ -65,7 +67,7 @@ for (const width of widths) {
 test("keyboard, mobile dismissal and spotlight",async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto("./");
-  await expect(page.locator("form button")).toBeEnabled();
+  await page.waitForLoadState("networkidle");
   const summary=page.locator("summary");
   await page.keyboard.press("Tab");
   await expect(page.locator(".brand")).toBeFocused();
@@ -91,53 +93,9 @@ test("keyboard, mobile dismissal and spotlight",async({page})=>{
   await expect.poll(()=>card.evaluate(el=>getComputedStyle(el,"::after").backgroundImage)).toBe("none");
 });
 
-async function fill(page:Page) {
-  await page.getByLabel("Name",{exact:true}).fill(" Test User ");
-  await page.getByLabel("Email",{exact:true}).fill("test@example.com");
-  await page.getByLabel("Message",{exact:true}).fill("  Testing only.  ");
-}
-test("required, email and minimum length errors",async({page})=>{
-  await page.goto("./");
-  const submit=page.locator("form button");
-  await submit.click();
-  await expect(page.locator("[aria-invalid=true]")).toHaveCount(3);
-  await expect(page.locator("[name=name]")).toBeFocused();
-  await fill(page);
-  await page.locator("[name=email]").fill("bad@");
-  await page.locator("textarea").fill("short");
-  await submit.click();
-  await expect(page.locator("[aria-invalid=true]")).toHaveCount(2);
-  await expect(page.locator("[name=email]")).toBeFocused();
-  await expect(page.locator("[name=email]")).toHaveAccessibleDescription("Enter a valid email address.");
-});
-for(const outcome of ["success","400","429","offline","timeout"] as const) {
-  test("mock delivery "+outcome,async({page})=>{
-    let calls=0;
-    await page.route(api,async route=>{
-      calls++;
-      expect(route.request().postDataJSON().template_params).toEqual({
-        from_name:"Test User",from_email:"test@example.com",message:"Testing only.",to_name:"Guna Swaroop"
-      });
-      if(outcome==="offline") return route.abort();
-      if(outcome==="timeout") return;
-      await route.fulfill({status:outcome==="success"?200:Number(outcome),body:"Mock"});
-    });
-    await page.goto("./");
-    await fill(page);
-    await page.locator("form").evaluate(form=>{
-      (form as HTMLFormElement).requestSubmit();
-      (form as HTMLFormElement).requestSubmit();
-    });
-    const expected={success:"Message sent",400:"could not be sent",429:"Too many",offline:"could not be sent",timeout:"could not be confirmed"};
-    await expect(page.getByRole("status")).toContainText(expected[outcome],{timeout:19000});
-    await expect(page.locator("textarea")).toHaveValue(outcome==="success"?"":"  Testing only.  ");
-    expect(calls).toBe(1);
-  });
-}
-
 test("desktop tab order, visible focus and enlarged content",async({page})=>{
   await page.goto("./");
-  await expect(page.locator("form button")).toBeEnabled();
+  await page.waitForLoadState("networkidle");
   const controls=page.locator("a:visible,input:visible,textarea:visible,button:visible");
   for(const control of await controls.all()){
     await page.keyboard.press("Tab");
@@ -148,23 +106,69 @@ test("desktop tab order, visible focus and enlarged content",async({page})=>{
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(()=>innerWidth));
 });
 
-test("local throttle and honeypot",async({page})=>{
-  let calls=0;
-  await page.route(api,async route=>{
-    calls++;
-    await route.fulfill({status:400,body:"Mock"});
+test.describe.skip("EmailJS paused for the direct-email release", () => {
+  async function fill(page:Page) {
+    await page.getByLabel("Name",{exact:true}).fill(" Test User ");
+    await page.getByLabel("Email",{exact:true}).fill("test@example.com");
+    await page.getByLabel("Message",{exact:true}).fill("  Testing only.  ");
+  }
+  test("required, email and minimum length errors",async({page})=>{
+    await page.goto("./");
+    const submit=page.locator("form button");
+    await submit.click();
+    await expect(page.locator("[aria-invalid=true]")).toHaveCount(3);
+    await expect(page.locator("[name=name]")).toBeFocused();
+    await fill(page);
+    await page.locator("[name=email]").fill("bad@");
+    await page.locator("textarea").fill("short");
+    await submit.click();
+    await expect(page.locator("[aria-invalid=true]")).toHaveCount(2);
+    await expect(page.locator("[name=email]")).toBeFocused();
+    await expect(page.locator("[name=email]")).toHaveAccessibleDescription("Enter a valid email address.");
   });
-  await page.goto("./");
-  await fill(page);
-  const trap=page.locator("[name=website]");
-  await trap.evaluate(el=>{(el as HTMLInputElement).value="bot"});
-  const button=page.locator("form button");
-  await button.click();
-  expect(calls).toBe(0);
-  await trap.evaluate(el=>{(el as HTMLInputElement).value=""});
-  await button.click();
-  await expect(page.getByRole("status")).toContainText("could not be sent");
-  await button.click();
-  await expect(page.getByRole("status")).toContainText("Too many");
-  expect(calls).toBe(1);
+  for(const outcome of ["success","400","429","offline","timeout"] as const) {
+    test("mock delivery "+outcome,async({page})=>{
+      let calls=0;
+      await page.route(api,async route=>{
+        calls++;
+        expect(route.request().postDataJSON().template_params).toEqual({
+          from_name:"Test User",from_email:"test@example.com",message:"Testing only.",to_name:"Guna Swaroop"
+        });
+        if(outcome==="offline") return route.abort();
+        if(outcome==="timeout") return;
+        await route.fulfill({status:outcome==="success"?200:Number(outcome),body:"Mock"});
+      });
+      await page.goto("./");
+      await fill(page);
+      await page.locator("form").evaluate(form=>{
+        (form as HTMLFormElement).requestSubmit();
+        (form as HTMLFormElement).requestSubmit();
+      });
+      const expected={success:"Message sent",400:"could not be sent",429:"Too many",offline:"could not be sent",timeout:"could not be confirmed"};
+      await expect(page.getByRole("status")).toContainText(expected[outcome],{timeout:19000});
+      await expect(page.locator("textarea")).toHaveValue(outcome==="success"?"":"  Testing only.  ");
+      expect(calls).toBe(1);
+    });
+  }
+
+  test("local throttle and honeypot",async({page})=>{
+    let calls=0;
+    await page.route(api,async route=>{
+      calls++;
+      await route.fulfill({status:400,body:"Mock"});
+    });
+    await page.goto("./");
+    await fill(page);
+    const trap=page.locator("[name=website]");
+    await trap.evaluate(el=>{(el as HTMLInputElement).value="bot"});
+    const button=page.locator("form button");
+    await button.click();
+    expect(calls).toBe(0);
+    await trap.evaluate(el=>{(el as HTMLInputElement).value=""});
+    await button.click();
+    await expect(page.getByRole("status")).toContainText("could not be sent");
+    await button.click();
+    await expect(page.getByRole("status")).toContainText("Too many");
+    expect(calls).toBe(1);
+  });
 });
