@@ -7,9 +7,10 @@ export default function Experience() {
   return <section id="experience">
     <p className="label">What I have done so far</p><h2>Work Experience.</h2>
     <div className="company">
-      <h3>Deloitte</h3>
+      <h3><Image src={asset("/company/deloitte.png")} width={36} height={36} alt="" />Deloitte</h3>
       <ol>{employment.map(job => <li key={job.title}>
         <h4>{job.title}</h4><p>{job.date} · {job.detail}</p>
+        <ul>{job.points.map(point => <li key={point}>{point}</li>)}</ul>
       </li>)}</ol>
     </div>
     <div className="company">

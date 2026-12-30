@@ -5,14 +5,26 @@ export const hero = {
 }
 export const navigation = [["About","about"],["Experience","experience"],["Work","work"],["Contact","contact"]] as const
 export const employment = [
- {title:"Associate Analyst (Salesforce Developer)",date:"January 2026 – Present",detail:"Full-time"},
- {title:"Intern",date:"June 2025 – January 2026",detail:"7 months"},
+ {title:"Associate Analyst (Salesforce Developer)",date:"January 2026 – Present",detail:"Full-time",
+  points: [
+    "Continued contributing to the Salesforce Health Cloud project following my internship.",
+    "Developed and maintained Apex classes and corresponding test classes.",
+    "Worked with Lightning Web Components (LWC), Salesforce Flows and OmniStudio.",
+    "Addressed code-quality issues and contributed to ongoing application enhancements.",
+  ]},
+ {title:"Intern",date:"June 2025 – January 2026",detail:"7 months",
+  points: [
+    "Completed a Salesforce development bootcamp.",
+    "Implemented an Employee Leave Management System using Salesforce.",
+    "Gained hands-on project experience with OmniStudio DataRaptors and OmniScripts.",
+  ]},
 ]
 export const pharmacy = {
  name:"SJ Medicals — Pharmacy Inventory Management",
  status:"In development",
  description:"A personal application designed to simplify inventory management for my father's pharmacy.",
  scope:["Inventory quantity tracking","Low-stock and out-of-stock tracking","Wholesaler management","Replenishment order lists","Multi-device data synchronization"],
+ tags: ["InventoryManagement", "StockTracking", "WholesalerManagement", "OrderManagement"],
  rows:[["Sample item A",42,"In stock"],["Sample item B",6,"Low stock"],["Sample item C",0,"Out of stock"]]
 } as const
 export const socialSubtitle = "Click on social media icons to check out.."
@@ -75,19 +87,19 @@ export const skills = [
     "items": [
       {
         "name": "Salesforce",
-        "icon": null
+        "icon": "/tech/salesforce.svg"
       },
       {
         "name": "Apex",
-        "icon": null
+        "icon": "/tech/apex.svg"
       },
       {
         "name": "SOQL",
-        "icon": null
+        "icon": "/tech/soql.svg"
       },
       {
         "name": "OmniStudio",
-        "icon": null
+        "icon": "/tech/omnistudio.svg"
       }
     ]
   },

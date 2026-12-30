@@ -9,8 +9,9 @@ export default function Projects() {
       <article className="featured">
         <p className="status">{pharmacy.status}</p>
         <h3>{pharmacy.name}</h3><p>{pharmacy.description}</p>
-        <StockPreview />
-        <h4>Scope</h4><ul>{pharmacy.scope.map(item => <li key={item}>{item}</li>)}</ul>
+        <div className="ledger"><StockPreview /></div>
+        <h4>Scope</h4><ul className="scope">{pharmacy.scope.map(item => <li key={item}>{item}</li>)}</ul>
+        <ul className="tags">{pharmacy.tags.map(tag => <li key={tag}>#{tag}</li>)}</ul>
       </article>
       {projects.map(project => <ProjectCard key={project.name} project={project} />)}
     </div>
