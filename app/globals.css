@@ -117,10 +117,13 @@ tr:nth-child(3) td:last-child {color:var(--color-error)}
 .social a {display:grid;grid-template-columns:32px 1fr auto;gap:20px;padding:24px;margin-top:20px}
 .social img {background:transparent;border-radius:50%}
 fieldset {grid-template-columns:repeat(2,minmax(0,1fr));margin-block:28px 18px;font-size:.94rem}
-label.message {grid-column:1/-1}
+fieldset .message {grid-column:1/-1}
 input,textarea {display:block;width:100%;border:var(--control);border-radius:12px;background:var(--color-panel);padding:12px;margin-top:8px}
 button {justify-self:start;white-space:nowrap}
 @media(max-width:520px){
+  .hero h1 em {display:block}
+  .hero .lead {min-height:2lh}
+  .current {min-height:calc(2lh + 24px)}
   .bar {min-height:72px}
   .actions {gap:14px;font-size:.875rem}
   .button {font-size:.88rem;padding:12px 16px;gap:10px}
@@ -166,7 +169,7 @@ button {justify-self:start;white-space:nowrap}
   article:last-child .copy {padding:4vw}
 }
 @media(prefers-reduced-motion:no-preference){
-  .hero {animation:enter 600ms ease-out}
+  .hero h1 {animation:enter 600ms ease-out}
   @keyframes enter {from {filter:blur(6px);transform:translateY(8px)} to {filter:none;transform:none}}
   a,button,article,summary {transition:color .2s,background-color .2s,border-color .2s}
 }
@@ -181,3 +184,7 @@ article::after {content:"";position:absolute;inset:0;pointer-events:none}
   article:hover::after {background:radial-gradient(240px at var(--x,50%) var(--y,50%),rgb(196 173 130 / .08),transparent)}
 }
 article:focus-within::after {background:radial-gradient(240px at 50% 50%,rgb(196 173 130 / .08),transparent)}
+form [id$="-error"] {display:block;color:var(--color-error);margin-top:6px}
+[aria-invalid=true] {border-color:var(--color-error)}
+button:enabled {cursor:pointer}
+button:disabled {cursor:default}
