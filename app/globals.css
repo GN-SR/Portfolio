@@ -170,8 +170,6 @@ button {justify-self:start;white-space:nowrap}
   article:last-child .copy {padding:4vw}
 }
 @media(prefers-reduced-motion:no-preference){
-  .hero h1 {animation:enter 600ms ease-out}
-  @keyframes enter {from {filter:blur(6px);transform:translateY(8px)} to {filter:none;transform:none}}
   a,button,article,summary {transition:color .2s,background-color .2s,border-color .2s}
 }
 .company img[src$="deloitte.png"] {padding:2px}

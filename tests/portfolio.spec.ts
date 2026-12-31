@@ -32,6 +32,7 @@ for (const width of widths) {
       await expect(page.locator(".company ol>li:visible")).toHaveCount(3);
       await expect(page.locator("canvas,.featured a,article:last-child a")).toHaveCount(0);
       await expect(page.locator(".hero h1")).toHaveCSS("animation-name","none");
+      await expect(page.locator(".hero h1 em")).toHaveCSS("animation-name","none");
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
       const links = [...projects.map(p=>p.url).filter(Boolean),...profiles.map(p=>p.link)];
       expect(await page.locator("main a[href^=https]").evaluateAll(nodes=>nodes.map(a=>a.getAttribute("href")))).toEqual(links);
@@ -196,7 +197,7 @@ test("sticky header, active section, stock change and copy email",async({page})=
     await page.locator(".bar>nav a[href='#"+id+"']").click();
     await expect(current).toHaveAttribute("href","#"+id);
   }
-  await expect.poll(()=>page.evaluate(()=>Number(document.documentElement.style.getPropertyValue("--progress")))).toBeGreaterThan(.99);
+  await expect.poll(()=>page.locator(".scroll-progress").evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).a)).toBeGreaterThan(.99);
   await page.locator("#contact button").click();
   await expect(current).toHaveAttribute("href","#contact");
   await expect(page.getByRole("status")).toHaveText("Email address copied");

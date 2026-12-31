@@ -19,5 +19,5 @@ export default function SiteHeader() {
     </a>
     <Links />
     <MobileNav><Links mobile /></MobileNav>
-  </div></header>;
+  </div><span aria-hidden="true" className="scroll-progress" /></header>;
 }
