@@ -20,6 +20,6 @@ export const metadata = {
 
 export default function Layout({children}: {children: React.ReactNode}) {
   return <html lang="en" className={display.variable+" "+body.variable}>
-    <body>{children}</body>
+    <body id="top">{children}</body>
   </html>;
 }

@@ -12,7 +12,7 @@ function Links({mobile = false}) {
 }
 
 export default function SiteHeader() {
-  return <header id="top"><div className="wrap bar">
+  return <header><div className="wrap bar">
     <a className="brand" href="#top">
       <Image src={asset("/brand.webp")} width={38} height={38} alt="" loading="eager" />
       {hero.name}
