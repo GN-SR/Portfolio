@@ -172,3 +172,33 @@ test.describe.skip("EmailJS paused for the direct-email release", () => {
     expect(calls).toBe(1);
   });
 });
+
+test("sticky header, active section, stock change and copy email",async({page})=>{
+  // Keep the host clipboard untouched.
+  await page.addInitScript(() => {
+    let value = "";
+    Object.defineProperty(navigator,"clipboard",{value:{
+      writeText: async (text:string) => {value=text;},
+      readText: async () => value,
+    }});
+  });
+  await page.goto("./");
+  await page.waitForLoadState("networkidle");
+  const row=page.locator("tbody tr").nth(1);
+  await expect(row).toContainText("8In stock");
+  await page.locator("table").scrollIntoViewIfNeeded();
+  await page.locator("table").evaluate(el=>el.scrollIntoView({block:"center"}));
+  await expect(row).toContainText("6Low stock");
+  await expect(page.locator("header")).toBeInViewport();
+  await expect(page.locator(".bar>nav a[href='#work']")).toHaveAttribute("aria-current","location");
+  const current = page.locator(".bar>nav a[aria-current=location]");
+  for (const id of ["about","experience","work","contact"]) {
+    await page.locator(".bar>nav a[href='#"+id+"']").click();
+    await expect(current).toHaveAttribute("href","#"+id);
+  }
+  await expect.poll(()=>page.evaluate(()=>Number(document.documentElement.style.getPropertyValue("--progress")))).toBeGreaterThan(.99);
+  await page.locator("#contact button").click();
+  await expect(current).toHaveAttribute("href","#contact");
+  await expect(page.getByRole("status")).toHaveText("Email address copied");
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe("gnsr1607@gmail.com");
+});

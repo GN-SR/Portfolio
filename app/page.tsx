@@ -1,3 +1,5 @@
+import "./polish.css";
+import Motion from "@/components/ui/Motion";
 import SiteHeader from "@/components/layout/SiteHeader";
 import Hero from "@/components/sections/Hero";
 import Overview from "@/components/sections/Overview";
@@ -9,6 +11,7 @@ import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return <>
+    <Motion />
     <SiteHeader />
     <main className="wrap">
       <Hero />

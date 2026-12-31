@@ -174,7 +174,7 @@ button {justify-self:start;white-space:nowrap}
   @keyframes enter {from {filter:blur(6px);transform:translateY(8px)} to {filter:none;transform:none}}
   a,button,article,summary {transition:color .2s,background-color .2s,border-color .2s}
 }
-.company img[src$="deloitte.png"] {width:72px;object-fit:cover}
+.company img[src$="deloitte.png"] {padding:2px}
 .company p span {margin-inline:.3em}
 details:not([open]) .collapse-label,details[open] .expand {display:none}
 details[open] summary i {transform:rotate(45deg);border:0;height:1px;background:var(--color-gold)}

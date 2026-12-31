@@ -61,7 +61,7 @@ export const profiles = [
 		link: "https://github.com/GN-SR",
 	},
 ] as const
-export const overview = "I currently work as an Associate Analyst (Salesforce Developer) at Deloitte. Java Developer with a passion for building efficient and interactive applications. Proficient in Java, Python, Flask, and SQL, with experience in full-stack development and object-oriented programming. Skilled in developing real-time systems and intuitive user interfaces. Eager to contribute to innovative projects and enhance software solutions."
+export const overview = "I’m an Associate Analyst (Salesforce Developer) at Deloitte, working on a Salesforce Health Cloud project with Apex, Lightning Web Components, Flows and OmniStudio. My background includes Java, Python, Flask and SQL, with experience in full-stack development, object-oriented programming, real-time systems and intuitive user interfaces."
 export const roles = [
   [
     "Java Developer",
